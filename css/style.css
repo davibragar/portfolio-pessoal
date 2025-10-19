@@ -1,0 +1,446 @@
+/* configs gerais */
+@import url('https://fonts.googleapis.com/css2?family=Sansation&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Sansation', sans-serif;
+}
+
+body {
+    background-color: #fff;
+    color: #000;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+body.dark-mode {
+    background-color: #111;
+    color: #fff;
+}
+
+/* navbar */
+.navbar {
+    background-color: #754ef9;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 60px;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1rem;
+    position: relative;
+    padding-bottom: 4px;
+    transition: opacity 0.3s ease;
+}
+
+.nav-links a:hover {
+    opacity: 0.4;
+}
+
+/* linha de destaque para a página ativa no navbar */
+
+.nav-links a.active::after {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: #fff;
+    border-radius: 2px;
+}
+
+/* modo escuro */
+.theme-toggle i {
+    font-size: 1.5rem;
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+/* content section */
+main {
+    margin-top: 100px;
+}
+
+.content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 100px 80px;
+    gap: 80px;
+    min-height: 80vh;
+}
+
+.fade {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeIn 0.8s ease forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* text section */
+.text-section {
+    flex: 1;
+    max-width: 50%;
+}
+
+.text-section h3 {
+    color: #754ef9;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.text-section h1 {
+    font-size: 2.4rem;
+    margin-bottom: 20px;
+}
+
+.text-section p {
+    margin-bottom: 15px;
+    line-height: 1.6;
+    color: #333;
+}
+
+body.dark-mode .text-section p{
+    color: #ccc;
+}
+
+/* image section SOBRE MIM */
+.image-section{
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+}
+
+.image-section img {
+    width: 85%;
+    height: auto;
+    object-fit: contain;
+    align-self: flex-end;   
+}
+
+/* project section PORTFOLIO */
+.projects-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.project {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.project:hover {
+    transform: translateY(-4px);
+}
+
+/* img projects PORTFOLIO */
+.project-thumb {
+    width: 280px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 3px solid #754ef9;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+}
+
+.project:hover .project-thumb {
+    border-color: #5f3cd1;
+    transform: scale(1.02);
+}
+
+.project-info h2 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+
+.project-info p {
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+body.dark-mode .project-thumb {
+    border-color: #a58dfd;
+}
+
+/* form section CONTATO */
+
+.form-section {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    max-width: 400px;
+    background-color: #f8f8ff;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+body.dark-mode .contact-form {
+    background-color: #1c1c1c;
+}
+
+.contact-form label {
+    font-weight: bold;
+    color: #754ef9;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 12px;
+    border: 2px solid #754ef9;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.4s ease, background-color 0.4s ease;
+    outline: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #5b39cc;
+    background-color: #f2f0ff;
+}
+
+body.dark-mode .contact-form input,
+body.dark-mode .contact-form textarea {
+    background-color: #222;
+    color: #fff;
+    border-color: #a58dfd;
+}
+
+.btn-submit {
+    background-color: #754ef9;
+    color: #fff;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.4s ease, transform 0.4s ease;
+}
+
+.btn-submit:hover {
+    background-color: #5f3cd1;
+    transform: translateY(-2px);
+}
+
+/* mensagem de alerta */
+.alert-box {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #e74c3c; /* vermelho para erro */
+    color: #fff;
+    padding: 16px 24px;
+    border-radius: 8px;
+    font-weight: bold;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    z-index: 999;
+}
+
+.alert-box.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* verde para sucesso ao enviar*/
+.alert-box.success {
+    background-color: #4caf50;
+}
+
+.hidden {
+    display: none;
+}
+
+/* icone hamburguer escondido */
+.menu-toggle {
+    display: none;
+}
+
+/* RESPONSIVIDADE PARA MOBILE */
+@media (max-width: 768px) {
+
+
+    /* === NAVBAR === */
+    .navbar {
+        background-color: transparent;
+        padding: 16px 20px;
+        justify-content: space-between;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+    }
+
+    /* botão nav hamburguer */
+    .menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid #754ef9;
+        color: #754ef9;
+        border-radius: 8px;
+        padding: 6px 10px;
+        cursor: pointer;
+        font-size: 1.8rem;
+        z-index: 1001;
+        background-color: transparent;
+    }
+
+    /* ícone lua/sol */
+    .theme-toggle i {
+        border: 2px solid #754ef9;
+        border-radius: 8px;
+        padding: 6px 10px;
+        color: #754ef9;
+        font-size: 1.5rem;
+    }
+
+    /* menu ocultado */
+    .nav-links {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        background-color: #fff;
+        width: 65%;
+        height: 100%;
+        flex-direction: column;
+        align-items: start;
+        padding: 80px 30px;
+        gap: 25px;
+        transition: left 0.3s ease;
+        box-shadow: 3px 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    body.dark-mode .nav-links {
+        background-color: #111;
+    }
+
+    /* menu ativado */
+    .nav-links.active {
+        left: 0;
+    }
+
+    .nav-links a {
+        color: #754ef9;
+        font-size: 1.1rem;
+    }
+
+    /* CONTEÚDO DA PÁGINA RESPONSIVO */
+    .content {
+        flex-direction: column;
+        padding: 100px 30px 60px;
+        text-align: center;
+        gap: 40px;
+    }
+
+    .text-section {
+        max-width: 100%;
+    }
+
+    .image-section {
+        justify-content: center;
+    }
+
+    .image-section img {
+        width: 80%;
+        max-width: 300px;
+    }
+
+    /* RESPONSIVO PORTFÓLIO */
+    .projects-section {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        gap: 40px;
+    }
+
+    .project {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 10px;
+    }
+
+    .project-thumb {
+        width: 90%;
+        max-width: 320px;
+        height: auto;
+        border-radius: 10px;
+        border: 3px solid #754ef9;
+    }
+
+    .project-info {
+        margin-top: 10px;
+    }
+
+    .project-info h2 {
+        font-size: 1.1rem;
+        color: #754ef9;
+    }
+
+    .project-info p {
+        font-size: 0.95rem;
+        color: #333;
+    }
+
+    body.dark-mode .project-info p {
+        color: #ccc;
+    }
+
+    /* RESPONSIVO CONTATO */
+    .form-section {
+        width: 100%;
+        margin-top: 20px;
+    }
+
+    .contact-form {
+        width: 100%;
+        max-width: 350px;
+        margin: 0 auto;
+        padding: 30px;
+    }
+}
